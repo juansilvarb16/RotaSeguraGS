@@ -22,3 +22,10 @@ python main.py
 ```
 
 O repositorio inicia sem cenarios e destinos salvos. Defina um destino pela opcao 1 do menu. As consultas iniciais precisam de internet; o cache passa a ser criado em `dados/`.
+
+---
+
+## Integrantes do grupo 
+
+*"Daniel Muniz - RM: 573683"*
+*"Juan Silva Ribeiro - RM:574190"*
