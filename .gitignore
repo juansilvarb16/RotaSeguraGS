@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Estado e arquivos gerados pelo simulador
+python/cenario_atual.json
+python/sos_gerado.json
+python/localizacao_gerada.json
+python/dados/*.json
+
+# Configuracoes locais e credenciais
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
