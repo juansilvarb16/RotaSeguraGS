@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "author": "Juan Silva Ribeiro e Daniel Muniz",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+
+    { "type": "wokwi-potentiometer", "id": "pot", "top": -120, "left": -330, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": -10, "left": -340, "attrs": {} },
+
+    { "type": "wokwi-led", "id": "led_verde", "top": 130, "left": -300, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_amarelo", "top": 190, "left": -300, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_vermelho", "top": 250, "left": -300, "attrs": { "color": "red" } },
+    { "type": "wokwi-led", "id": "led_azul", "top": 310, "left": -300, "attrs": { "color": "blue" } },
+
+    { "type": "wokwi-resistor", "id": "r_verde", "top": 160, "left": -200, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_amarelo", "top": 220, "left": -200, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_vermelho", "top": 280, "left": -200, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_azul", "top": 340, "left": -200, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-buzzer", "id": "bz", "top": 390, "left": -240, "attrs": { "volume": "0.1" } },
+
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": -40, "left": 200, "attrs": {} },
+
+    { "type": "wokwi-pushbutton", "id": "btn_cancelar", "top": 190, "left": 200, "attrs": { "color": "red" } },
+    { "type": "wokwi-pushbutton", "id": "btn_modo", "top": 260, "left": 200, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-pushbutton", "id": "btn_rede", "top": 330, "left": 200, "attrs": { "color": "blue" } }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+
+    ["pot:VCC", "esp:3V3", "red", ["v20", "h60"]],
+    ["pot:GND", "esp:GND.1", "black", ["v30", "h70"]],
+    ["pot:SIG", "esp:34", "blue", ["v10", "h80"]],
+
+    ["ldr:VCC", "esp:3V3", "red", ["h40"]],
+    ["ldr:GND", "esp:GND.1", "black", ["h50"]],
+    ["ldr:AO", "esp:35", "green", ["h60"]],
+
+    ["esp:25", "r_verde:2", "green", ["h-20"]],
+    ["r_verde:1", "led_verde:A", "green", ["h-20"]],
+    ["led_verde:C", "esp:GND.1", "black", ["v20", "h180"]],
+
+    ["esp:26", "r_amarelo:2", "yellow", ["h-20"]],
+    ["r_amarelo:1", "led_amarelo:A", "yellow", ["h-20"]],
+    ["led_amarelo:C", "esp:GND.1", "black", ["v20", "h180"]],
+
+    ["esp:27", "r_vermelho:2", "red", ["h-20"]],
+    ["r_vermelho:1", "led_vermelho:A", "red", ["h-20"]],
+    ["led_vermelho:C", "esp:GND.1", "black", ["v20", "h180"]],
+
+    ["esp:33", "r_azul:2", "blue", ["h-20"]],
+    ["r_azul:1", "led_azul:A", "blue", ["h-20"]],
+    ["led_azul:C", "esp:GND.1", "black", ["v20", "h180"]],
+
+    ["esp:14", "bz:2", "yellow", ["h-30"]],
+    ["bz:1", "esp:GND.1", "black", ["h-10"]],
+
+    ["mpu:VCC", "esp:3V3", "red", ["h-20", "v-60"]],
+    ["mpu:GND", "esp:GND.2", "black", ["h-30"]],
+    ["mpu:SDA", "esp:21", "green", ["h-40"]],
+    ["mpu:SCL", "esp:22", "yellow", ["h-50"]],
+
+    ["btn_cancelar:1.l", "esp:18", "blue", ["h-40"]],
+    ["btn_cancelar:2.l", "esp:GND.3", "black", ["h-30"]],
+    ["btn_modo:1.l", "esp:19", "blue", ["h-50"]],
+    ["btn_modo:2.l", "esp:GND.3", "black", ["h-40"]],
+    ["btn_rede:1.l", "esp:23", "blue", ["h-60"]],
+    ["btn_rede:2.l", "esp:GND.3", "black", ["h-50"]]
+  ],
+  "dependencies": {}
+}
