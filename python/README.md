@@ -1,9 +1,7 @@
 # Python — simulador de mobilidade acessível
 
-**Responsável pela frente: Juan Silva Ribeiro**, no projeto coletivo Rota Segura.
 
-[Visão geral](../README.md) · [Registro de uso de IA](prompts.md)
-
+[Visão geral](../README.md) 
 Simulador acadêmico de mobilidade acessível desenvolvido para a Global Solution CitizenTech. O sistema modela o deslocamento de uma pessoa com mobilidade reduzida (como cadeirante) que precisa evitar degraus e interdições, comparando **duas opções de rotas** (Trajeto Principal e Trajeto Alternativo) diretamente no terminal, utilizando exclusivamente Python e sua biblioteca padrão.
 
 ---
