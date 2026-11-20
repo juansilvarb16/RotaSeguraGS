@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Segura — Identidade definitiva</title>
+<style>
+@font-face{font-family:Jakarta;src:url('assets/PlusJakartaSans-variable.ttf') format('truetype');font-weight:400 700;font-style:normal}
+:root{--ink:#101418;--mint:#8FD3B6;--petrol:#2F6F62;--white:#F2F5F4;--line:#CED9D4;--muted:#53615D}
+*{box-sizing:border-box}body{margin:0;background:#DDE5E1;color:var(--ink);font-family:Jakarta,'Segoe UI',sans-serif}
+.slide{width:1280px;height:800px;margin:32px auto;padding:58px 66px;position:relative;overflow:hidden;background:#fff;box-shadow:0 16px 48px #10141815}
+.dark{background:var(--ink);color:var(--white)}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--petrol)}.dark .eyebrow{color:var(--mint)}
+h1{font-size:48px;line-height:1.1;letter-spacing:-.035em;margin:20px 0 18px}h2{font-size:34px;line-height:1.15;letter-spacing:-.025em;margin:12px 0 16px}h3{font-size:20px;line-height:1.2;margin:0 0 10px}
+p{margin:0;line-height:1.5}.lead{font-size:20px;line-height:1.5;max-width:800px}.small{font-size:13px;line-height:1.45}.muted{color:var(--muted)}.dark .muted{color:#A6B6AF}
+.foot{position:absolute;left:66px;right:66px;bottom:34px;display:flex;justify-content:space-between;font-size:12px;color:#73827C}.dark .foot{color:#84958E}
+.line{height:1px;background:var(--line)}.dark .line{background:#33423C}
+.cover{display:flex;flex-direction:column;justify-content:space-between}.cover-inner{margin:auto 0;text-align:center}.cover-logo{display:block;width:1030px;max-height:280px;margin:0 auto 54px}.cover .lead{margin:auto;color:#CCD8D2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}.grid-box{background:#F1F6F3;border:1px solid #DFE9E3;border-radius:24px;padding:26px;display:flex;justify-content:center;align-items:center;height:470px}
+.grid-box svg{width:420px;height:420px}.fact{padding:20px 0;border-bottom:1px solid #DBE4DE}.fact:last-child{border:0}.fact strong{display:block;font-size:17px;margin-bottom:5px}.fact span{display:block;color:#50625A;font-size:15px;line-height:1.45}
+.lock-grid{display:grid;grid-template-columns:1.3fr .75fr;gap:18px;margin-top:22px}.tile{border:1px solid #DDE6E0;border-radius:18px;background:#F5F8F6;padding:18px}.tile.dark{background:var(--ink);border-color:var(--ink)}.tile-label{font-size:13px;color:#596B62;margin-bottom:9px;font-weight:700}.tile.dark .tile-label{color:#AABAB2}.horizontal-logo{width:100%;height:105px;object-fit:contain}.stack-logo{height:165px;width:100%;object-fit:contain}.symbol-logo{height:105px;width:100%;object-fit:contain}
+.scale-row{display:flex;gap:28px;align-items:flex-end;margin-top:16px}.scale-item{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#53645B}.scale-item img{display:block}.clear-box{margin-top:16px;display:flex;align-items:center;gap:16px}.clear-diagram{padding:28px;border:1px dashed #2F6F62;background:#ECF4F0;border-radius:8px}.clear-diagram img{width:56px;height:56px;display:block}
+.color-panels{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}.color-panel{border-radius:20px;min-height:306px;padding:30px}.color-panel.dark{background:var(--ink)}.color-panel.light{background:#fff;border:1px solid #DCE6DF}.color-panel img{display:block;height:94px;max-width:100%;margin-bottom:24px}.color-panel strong{font-size:18px}.swatches{display:flex;gap:12px;margin-top:22px}.swatch{flex:1}.chip{height:54px;border:1px solid #BECFC5;border-radius:10px;margin-bottom:7px}.swatch code{font-size:12px}.ratio{font-size:30px;font-weight:700;margin-top:18px}.ratio small{font-size:14px;font-weight:500}.color-note{margin-top:26px;padding:18px 22px;border-left:4px solid var(--petrol);background:#F2F7F4;color:#32433A;font-size:15px}
+.type-row{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid #DFE8E2;padding:10px 0}.type-row b{width:62px;font-size:14px;color:#53645B;flex:none}.type-row span{font-size:24px;letter-spacing:0;white-space:nowrap}.type-demo{background:var(--ink);border-radius:18px;padding:22px;margin:16px 0}.type-demo img{width:100%;height:100px;object-fit:contain}.type-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.type-notes div{background:#F1F6F3;border-radius:12px;padding:15px}.type-notes strong{display:block;margin-bottom:7px}.type-notes span{font-size:13px;line-height:1.4;color:#53645B}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}.scene{height:475px;border:1px solid #35443E;border-radius:20px;background:#19221E;padding:20px;position:relative;overflow:hidden}.scene-title{font-size:15px;font-weight:700;color:var(--white);margin:0 0 16px}.phone{width:214px;height:366px;margin:auto;border:8px solid #060A08;border-radius:34px;background:#25312C;padding:24px 15px;position:relative}.phone:before{content:'';position:absolute;top:9px;left:79px;width:48px;height:9px;border-radius:10px;background:#070B09}.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}.app-grid i{width:42px;height:42px;border-radius:11px;background:#566860}.app-grid img{width:42px;height:42px;border-radius:11px}.phone-label{font-size:11px;color:#E3F0E9;text-align:center;margin-top:12px}
+.map{height:366px;background:#141D1A;border-radius:12px;position:relative;overflow:hidden}.map svg{position:absolute;inset:0;width:100%;height:100%}.map-pin{position:absolute;width:59px;height:59px;left:51%;top:41%;transform:translate(-50%,-50%)}.map-caption{position:absolute;bottom:15px;left:15px;background:#22342C;color:#DCEAE3;border:1px solid #6F9F89;border-radius:8px;padding:9px 12px;font-size:12px}
+.route-card{background:#F2F5F4;color:var(--ink);border-radius:15px;padding:20px;margin-top:45px}.route-card .minor{font-size:12px;color:#52635B}.route-card h3{font-size:22px;margin:8px 0 16px}.route-card .status{background:#E3EDE8;border-left:4px solid var(--petrol);padding:12px;font-size:14px;font-weight:700}.route-card .detail{font-size:13px;color:#4D5D55;margin:15px 0}.route-card .action{display:block;text-align:center;background:var(--mint);color:var(--ink);font-size:14px;font-weight:700;border-radius:8px;padding:12px;margin-top:18px}.scene-foot{position:absolute;left:20px;bottom:18px;font-size:12px;color:#A9BBB1}
+@media(max-width:1320px){.slide{transform-origin:top left;transform:scale(calc(100vw / 1320));margin:18px 20px;margin-bottom:calc(-800px + 100vw * 800 / 1320 + 18px)}}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none;page-break-after:always}}
+</style>
+</head>
+<body>
+<section class="slide dark cover">
+  <div class="eyebrow">Identidade visual definitiva · Variação A</div>
+  <div class="cover-inner"><img class="cover-logo" src="svg/rota-segura-horizontal-dark.svg" alt="Rota Segura"><p class="lead">Compare as condições do caminho antes de sair.</p></div>
+  <div class="foot"><span>Rota Segura · 14 nov 2026</span><span>01 / 06</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Conceito e construção</div><h1>Um farol que abre caminho no escuro.</h1>
+  <div class="two">
+    <div class="grid-box">
+      <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-label="Grid construtivo do símbolo">
+        <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#C8D9CF" stroke-width=".6"/></pattern><mask id="board-mask"><rect width="256" height="256" fill="white"/><circle cx="128" cy="104" r="16.5" fill="black"/><polygon points="116.33,92.33 192.00,5.36 226.64,40.00 139.67,115.67" fill="black"/></mask></defs>
+        <g transform="translate(32 32)"><rect width="256" height="256" fill="url(#grid)"/><circle cx="128" cy="104" r="76" fill="none" stroke="#A3B9AC" stroke-dasharray="4 4"/><path d="M 128 28 A 76 76 0 0 0 66.85 149.13 L 128 232 L 189.15 149.13 A 76 76 0 0 0 128 28 Z" fill="#2F6F62" mask="url(#board-mask)"/><circle cx="128" cy="104" r="16.5" fill="none" stroke="#8FD3B6" stroke-width="1.5"/><circle cx="128" cy="232" r="3" fill="#D9A441"/></g>
+        <text x="258" y="92" font-size="14" fill="#2F6F62">R 76</text><text x="168" y="296" font-size="13" fill="#53645B">(128, 232)</text><text x="41" y="118" font-size="13" fill="#53645B">Ø 33</text><text x="239" y="35" font-size="14" fill="#2F6F62">45°</text>
+      </svg>
+    </div>
+    <div>
+      <div class="fact"><strong>Localização</strong><span>O contorno preserva o reconhecimento imediato de um pin urbano.</span></div>
+      <div class="fact"><strong>Direção</strong><span>O canal diagonal rompe a borda superior direita. O recorte aberto afasta a leitura de fechadura.</span></div>
+      <div class="fact"><strong>Atitude</strong><span>Calma e acolhimento silencioso, sem formas de alarme ou vigilância.</span></div>
+      <p class="small muted" style="margin-top:22px">Geometria oficial em viewBox 256 × 256. O círculo de Ø 33 unidades forma a origem arredondada do feixe.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Rota Segura · Feixe Cirúrgico</span><span>02 / 06</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Assinaturas e escala</div><h1>Uma forma, três modos de aplicação.</h1>
+  <div class="lock-grid">
+    <div><div class="tile dark"><div class="tile-label">Horizontal · cabeçalhos</div><img class="horizontal-logo" src="svg/rota-segura-horizontal-dark.svg" alt="Assinatura horizontal escura"></div><div class="tile" style="margin-top:18px"><div class="tile-label">Empilhada · capas</div><img class="stack-logo" src="svg/rota-segura-stacked-light.svg" alt="Assinatura empilhada clara"></div></div>
+    <div><div class="tile"><div class="tile-label">Símbolo isolado</div><img class="symbol-logo" src="svg/rota-segura-symbol-light.svg" alt="Símbolo isolado"></div><div class="clear-box"><div class="clear-diagram"><img src="svg/rota-segura-symbol-light.svg" alt="Área de respiro"></div><p class="small"><strong>Respiro externo 0,5x</strong><br>Medido a partir do contorno visível do símbolo. O gap interno do lockup horizontal é 0,24x.</p></div></div>
+  </div>
+  <div class="scale-row"><div class="scale-item"><img src="svg/rota-segura-symbol-light.svg" width="84" height="84"><span>256 px</span></div><div class="scale-item"><img src="svg/rota-segura-symbol-light.svg" width="48" height="48"><span>48 px</span></div><div class="scale-item"><img src="svg/rota-segura-symbol-light.svg" width="24" height="24"><span>24 px</span></div><div class="scale-item"><img src="svg/rota-segura-symbol-light.svg" width="16" height="16"><span>16 px</span></div><p class="small muted">A régua mostra a redução real em 48, 24 e 16 px. A amostra de 256 px está reduzida apenas para caber na prancha.</p></div>
+  <div class="foot"><span>Rota Segura · arquivos SVG vetoriais</span><span>03 / 06</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Cores e contraste</div><h1>Visibilidade serena, de dia e à noite.</h1>
+  <div class="color-panels">
+    <div class="color-panel dark"><img src="svg/rota-segura-horizontal-dark.svg" alt="Marca no modo noturno"><strong>Modo noturno · principal</strong><div class="swatches"><div class="swatch"><div class="chip" style="background:#101418;border-color:#34413B"></div><code>#101418 · 16 20 24</code></div><div class="swatch"><div class="chip" style="background:#8FD3B6"></div><code>#8FD3B6 · 143 211 182</code></div><div class="swatch"><div class="chip" style="background:#F2F5F4"></div><code>#F2F5F4 · 242 245 244</code></div></div><div class="ratio">10,71:1 <small>menta / grafite</small></div></div>
+    <div class="color-panel light"><img src="svg/rota-segura-horizontal-light.svg" alt="Marca no modo claro"><strong>Modo claro · documentos</strong><div class="swatches"><div class="swatch"><div class="chip" style="background:#FFFFFF"></div><code>#FFFFFF · 255 255 255</code></div><div class="swatch"><div class="chip" style="background:#2F6F62"></div><code>#2F6F62 · 47 111 98</code></div><div class="swatch"><div class="chip" style="background:#101418"></div><code>#101418 · 16 20 24</code></div></div><div class="ratio">5,88:1 <small>petróleo / branco</small></div></div>
+  </div>
+  <div class="color-note">A marca usa menta, verde-petróleo e neutros. O âmbar do sistema fica reservado a avisos contextuais, acompanhado de texto. Vermelho permanece associado a ações críticas, fora da assinatura.</div>
+  <div class="foot"><span>Contrastes calculados pelos pares de cor exibidos</span><span>04 / 06</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Tipografia e linguagem</div><h1>O nome ganha hierarquia sem perder calma.</h1>
+  <div class="two" style="align-items:start;grid-template-columns:.84fr 1.16fr;gap:44px">
+    <div><div class="type-row"><b>400</b><span style="font-weight:400">Caminhar com clareza</span></div><div class="type-row"><b>500</b><span style="font-weight:500">Caminhar com clareza</span></div><div class="type-row"><b>600</b><span style="font-weight:600">Caminhar com clareza</span></div><div class="type-row"><b>700</b><span style="font-weight:700">Caminhar com clareza</span></div><p class="small muted" style="margin-top:20px">Plus Jakarta Sans · caixa alta apenas na assinatura da marca.</p></div>
+    <div><div class="type-demo"><img src="svg/rota-segura-horizontal-dark.svg" alt="ROTA 500 e SEGURA 700"></div><div class="type-notes"><div><strong>ROTA</strong><span>Peso 500, cor neutra.</span></div><div><strong>SEGURA</strong><span>Peso 700, cor de acento.</span></div><div><strong>Tracking</strong><span>0,08 em no wordmark. Altura tipográfica de 0,5x no lockup horizontal.</span></div></div></div>
+  </div>
+  <h3 style="margin-top:34px">Escala de interface</h3><div class="type-notes"><div><strong style="font-size:24px">Título · 24 / 700</strong><span>Próxima decisão em primeiro plano.</span></div><div><strong style="font-size:16px">Corpo · 16 / 400</strong><span>Informação em linguagem cotidiana.</span></div><div><strong style="font-size:13px">Dado · 13 / 500</strong><span>Fontes, horários e limites identificáveis.</span></div></div>
+  <div class="foot"><span>Assinaturas SVG com letras convertidas em curvas</span><span>05 / 06</span></div>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">Aplicações digitais · cenas ilustrativas</div><h1>Orientação no contexto da caminhada.</h1>
+  <p class="lead">O símbolo identifica o produto e destaca informação no mapa sem sugerir vigilância ou garantia de segurança.</p>
+  <div class="scenes">
+    <div class="scene"><div class="scene-title">Tela inicial do smartphone</div><div class="phone"><div class="app-grid"><i></i><i></i><i></i><i></i><img src="web/rota-segura-app-icon.svg" alt="Ícone Rota Segura"><i></i><i></i><i></i><i></i></div><div class="phone-label">Rota Segura</div></div><div class="scene-foot">Ícone do aplicativo · simulação visual</div></div>
+    <div class="scene"><div class="scene-title">Marcador em mapa urbano escuro</div><div class="map"><svg viewBox="0 0 320 366" aria-hidden="true"><rect width="320" height="366" fill="#141D1A"/><path d="M-20 76H350M-20 224H350M65 -20V400M241 -20V400" stroke="#33423C" stroke-width="20"/><path d="M-20 76H350M-20 224H350M65 -20V400M241 -20V400" stroke="#44594E" stroke-width="2"/><path d="M20 300L285 45" stroke="#D9E9E0" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 13"/></svg><img class="map-pin" src="svg/rota-segura-symbol-dark.svg" alt="Marcador Rota Segura"><div class="map-caption">Posição simulada</div></div><div class="scene-foot">Marcador em menta sólida · sem efeito de brilho</div></div>
+    <div class="scene"><div class="scene-title">Card de condições do trajeto</div><div class="route-card"><div class="minor">Rota A · cenário ilustrativo</div><h3>Condições do trajeto</h3><div class="status">Comparação inconclusiva</div><div class="detail">Cobertura parcial · consulte as informações disponíveis antes de escolher.</div><div class="line"></div><span class="action">Ver fontes e limites</span></div><div class="scene-foot">Exemplo de estado qualitativo · nenhuma rota é certificada</div></div>
+  </div>
+  <div class="foot"><span>Protótipo demonstrativo · cenas sem dados operacionais</span><span>06 / 06</span></div>
+</section>
+</body>
+</html>
