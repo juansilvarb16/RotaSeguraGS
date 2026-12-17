@@ -71,7 +71,7 @@ RotaSeguraGS/
 | Identidade definitiva — Variação A | [Prancha PDF](docs/identidade-visual/prancha-identidade-visual.pdf) · [Prancha HTML](docs/identidade-visual/prancha-identidade-visual.html) · [Guia](docs/identidade-visual/guia.md) |
 | Dispositivo de apoio | [Projeto Wokwi](https://wokwi.com/projects/471104442677771265) · [Guia de Edge](edge-computing/README.md) |
 | Uso de IA no Python | [Prompts e análise crítica](python/AI.md) |
-| Vídeo de storytelling | [ADICIONAR LINK DO VÍDEO] |
+| Vídeo de storytelling | [Assistir ao vídeo](https://youtu.be/o_QWkk0Wbfc?is=Het3mAJYO46dR5i9) |
 
 ## Arquitetura e integração
 
